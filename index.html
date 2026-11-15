@@ -96,14 +96,14 @@
 <form action="https://formsubmit.co/andysmethurst1@hotmail.com" id="bookingForm" method="POST">
 <input name="_subject" type="hidden" value="New Van Dan Campers availability enquiry"/>
 <input name="_template" type="hidden" value="table"/>
-<input name="_captcha" type="hidden" value="false"/>
+<input name="_captcha" type="hidden" value="true"/>
 <input name="_next" type="hidden" value="https://vandancampers.co.uk/?enquiry=sent#availability"/>
 <label>Name<input autocomplete="name" name="Name" required=""/></label>
 <div class="two"><label>Mobile<input autocomplete="tel" name="Mobile" required="" type="tel"/></label><label>Email<input autocomplete="email" name="Email" required="" type="email"/></label></div>
 <div class="two"><label>Preferred van<select id="van" name="Preferred van"><option>Any van / no preference</option><option>Charlie Van Dan</option><option>Bazz Van Dan</option><option>Neil Van Dan</option></select></label><label>Travellers<select name="Travellers"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div>
 <div class="two"><label>Collection date<input name="Collection date" required="" type="date"/></label><label>Return date<input name="Return date" required="" type="date"/></label></div>
 <label>Pets?<select name="Pets"><option>No</option><option>Yes</option></select></label>
-<fieldset><legend>Optional extras</legend><label class="check"><input name="Extras" type="checkbox" value="Inflatable awning"/> Inflatable awning</label><label class="check"><input name="Extras" type="checkbox" value="Pop-up awning"/> Pop-up awning</label><label class="check"><input name="Extras" type="checkbox" value="George Foreman grill"/> George Foreman grill</label><label class="check"><input name="Extras" type="checkbox" value="Electric cool box"/> Electric cool box</label></fieldset>
+<fieldset><legend>Optional extras</legend><label class="check"><input name="Extras[]" type="checkbox" value="Inflatable awning"/> Inflatable awning</label><label class="check"><input name="Extras[]" type="checkbox" value="Pop-up awning"/> Pop-up awning</label><label class="check"><input name="Extras[]" type="checkbox" value="George Foreman grill"/> George Foreman grill</label><label class="check"><input name="Extras[]" type="checkbox" value="Electric cool box"/> Electric cool box</label></fieldset>
 <label>Anything else?<textarea name="Message" placeholder="Tell us about your trip..." rows="4"></textarea></label>
 <button class="btn submit" type="submit">Send My Enquiry</button>
 <p class="form-note">Your enquiry is sent to Van Dan Campers. We'll check the calendar and get back to you to confirm your dates.</p>
@@ -112,5 +112,5 @@
 </main>
 <footer><div class="wrap foot"><div class="brand footer-brand"><img alt="" src="brand-logo.jpeg"/><span><b>VAN DAN</b><small>CAMPERS</small></span></div><div><p>Adventure. Freedom. Memories.</p><p>Wardley, Swinton, Manchester</p></div><div><a href="mailto:andysmethurst1@hotmail.com">andysmethurst1@hotmail.com</a><br/><a href="https://wa.me/447599574209">07599 574209</a><br/><a href="https://www.facebook.com/share/1GSAyPsd9e/?mibextid=wwXIfr" rel="noopener" target="_blank">Facebook</a></div></div><div class="copyright">© 2026 Van Dan Campers</div></footer>
 <a class="floating" href="#availability">Check dates</a>
-<script src="script.js"></script>
+<script src="booking-v51.js"></script>
 </body></html>
