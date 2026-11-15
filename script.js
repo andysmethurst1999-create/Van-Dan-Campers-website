@@ -1,17 +1,10 @@
-const menu=document.querySelector('.menu'),nav=document.querySelector('.nav nav');menu?.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',open);menu.textContent=open?'✕':'☰'});nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.textContent='☰';menu.setAttribute('aria-expanded','false')}));document.querySelectorAll('.choose-van').forEach(a=>a.addEventListener('click',()=>{document.querySelector('#van').value=a.dataset.van}));const form=document.querySelector('#bookingForm');form?.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form),extras=d.getAll('extras').join(', ')||'None';const subject=encodeURIComponent('Van Dan Campers availability enquiry');const body=encodeURIComponent(`Hi Van Dan Campers,
-
-I'd like to check availability.
-
-Name: ${d.get('name')}
-Mobile: ${d.get('phone')}
-Email: ${d.get('email')}
-Preferred van: ${d.get('van')}
-Travellers: ${d.get('travellers')}
-Collection: ${d.get('start')}
-Return: ${d.get('end')}
-Pets: ${d.get('pets')}
-Extras: ${extras}
-
-Message: ${d.get('message')||'None'}
-
-Thanks!`);window.location.href=`mailto:andysmethurst1@hotmail.com?subject=${subject}&body=${body}`});
+const menu=document.querySelector(".menu"),nav=document.querySelector(".nav nav");
+menu?.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.textContent=open?"✕":"☰"});
+nav?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu?.setAttribute("aria-expanded","false");if(menu)menu.textContent="☰"}));
+document.querySelectorAll(".choose-van").forEach(a=>a.addEventListener("click",()=>{const s=document.querySelector("#van");if(s)s.value=a.dataset.van||"Any van / no preference"}));
+const params=new URLSearchParams(location.search);
+if(params.get("enquiry")==="sent"){const box=document.querySelector("#formSuccess");if(box){box.hidden=false;setTimeout(()=>box.scrollIntoView({behavior:"smooth",block:"center"}),250)}}
+const start=document.querySelector('input[name="Collection date"]'),end=document.querySelector('input[name="Return date"]');
+const today=new Date();today.setMinutes(today.getMinutes()-today.getTimezoneOffset());const min=today.toISOString().split("T")[0];
+if(start){start.min=min;start.addEventListener("change",()=>{if(end){end.min=start.value;if(end.value&&end.value<start.value)end.value=start.value}})}
+if(end)end.min=min;
